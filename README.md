@@ -1,4 +1,4 @@
-# AgriScan AI Planning Hub
+# Dr. Agri Planning Hub
 
 A public, read-only planning board backed by Markdown files. Visitors can review
 the plan without a Git account; only people with repository write access can add

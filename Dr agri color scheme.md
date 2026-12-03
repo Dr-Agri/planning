@@ -1,4 +1,4 @@
-# 🌱 AgriScan AI — Unified Brand & Color System
+# 🌱 Dr. Agri — Unified Brand & Color System
 
 This document consolidates the **Sunlight High-Vis** strategy (for the app/website) and the **Harvest Gold** strategy (for marketing/partners) into a single, cohesive guide. It provides exact hex codes, usage rules, and layout principles for every medium you are using.
 
