@@ -388,6 +388,33 @@ h1 span {
   font-size: 1.1rem;
 }
 
+.cta-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 4rem 3rem;
+  margin-top: 4rem;
+  border-radius: 1.25rem;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.1) 0%, rgba(52, 199, 89, 0.1) 100%);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+}
+
+.cta-content {
+  flex: 1;
+}
+
+.cta-content h2 {
+  margin-bottom: 1rem;
+  font-size: 2rem;
+}
+
+.cta-content p {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+  max-width: 450px;
+}
+
 footer {
   display: flex;
   align-items: center;
@@ -416,6 +443,19 @@ footer p {
     grid-template-columns: 1fr;
     gap: 2rem;
     padding: 2.5rem 2rem;
+  }
+
+  .cta-section {
+    flex-direction: column;
+    padding: 2.5rem 2rem;
+  }
+
+  .cta-content {
+    text-align: center;
+  }
+
+  .cta-content p {
+    max-width: 100%;
   }
 }
 

@@ -1,0 +1,446 @@
+---
+title: Financial Model
+layout: default
+permalink: /financial-model/
+---
+
+<style>
+  .financial-model-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  .model-header {
+    background: linear-gradient(135deg, #2d5016 0%, #1a3a0a 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+  }
+
+  .model-header h1 {
+    margin: 0 0 0.5rem 0;
+    font-size: 2rem;
+  }
+
+  .model-header .status-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .model-header p {
+    margin: 0;
+    opacity: 0.95;
+    line-height: 1.6;
+  }
+
+  .toc-box {
+    background: #f5f5f5;
+    border-left: 4px solid #2d5016;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    border-radius: 4px;
+  }
+
+  .toc-box h3 {
+    margin-top: 0;
+    color: #2d5016;
+  }
+
+  .toc-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .toc-box li {
+    padding: 0.4rem 0;
+  }
+
+  .toc-box a {
+    color: #2d5016;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .toc-box a:hover {
+    text-decoration: underline;
+  }
+
+  .section-container {
+    margin: 3rem 0;
+  }
+
+  .section-container h2 {
+    color: #2d5016;
+    font-size: 1.8rem;
+    border-bottom: 3px solid #2d5016;
+    padding-bottom: 0.5rem;
+    margin-top: 2rem;
+  }
+
+  .section-container h3 {
+    color: #3d6b1f;
+    font-size: 1.3rem;
+    margin-top: 1.5rem;
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+    margin: 1.5rem 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  table th {
+    background: #2d5016;
+    color: white;
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+  }
+
+  table td {
+    padding: 1rem;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  table tr:hover {
+    background: #f9f9f9;
+  }
+
+  .input-needed {
+    background: #fff3cd;
+    border-left: 3px solid #ffc107;
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+    border-radius: 4px;
+  }
+
+  .input-needed strong {
+    color: #856404;
+  }
+
+  blockquote {
+    border-left: 4px solid #2d5016;
+    padding-left: 1rem;
+    margin-left: 0;
+    color: #555;
+    font-style: italic;
+  }
+
+  .discussion-note {
+    background: #e8f5e9;
+    border-left: 4px solid #4caf50;
+    padding: 1rem;
+    margin: 1.5rem 0;
+    border-radius: 4px;
+  }
+
+  .discussion-note::before {
+    content: "💬 Discussion point: ";
+    font-weight: bold;
+    color: #2e7d32;
+  }
+
+  .collapse-button {
+    background: none;
+    border: none;
+    color: #2d5016;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+  }
+
+  .collapse-button:hover {
+    text-decoration: underline;
+  }
+
+  .collapse-button::before {
+    content: "▸";
+    display: inline-block;
+    transition: transform 0.2s;
+  }
+
+  .collapse-button.expanded::before {
+    transform: rotate(90deg);
+  }
+
+  .collapsible-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+  }
+
+  .collapsible-content.expanded {
+    max-height: 2000px;
+  }
+
+  .breadcrumb {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 2rem;
+  }
+
+  .breadcrumb a {
+    color: #2d5016;
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .export-button {
+    background: #2d5016;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin: 1rem 0;
+  }
+
+  .export-button:hover {
+    background: #1a3a0a;
+  }
+
+  .footer-note {
+    background: #f5f5f5;
+    padding: 1.5rem;
+    border-radius: 4px;
+    margin-top: 3rem;
+    font-size: 0.95rem;
+    color: #666;
+  }
+
+  @media (max-width: 768px) {
+    .model-header {
+      padding: 1.5rem;
+    }
+
+    .model-header h1 {
+      font-size: 1.5rem;
+    }
+
+    table {
+      font-size: 0.9rem;
+    }
+
+    table th,
+    table td {
+      padding: 0.75rem 0.5rem;
+    }
+  }
+</style>
+
+<div class="breadcrumb">
+  <a href="{{ '/' | relative_url }}">Planning Hub</a> / Financial Model
+</div>
+
+<div class="financial-model-container">
+  <div class="model-header">
+    <div class="status-badge" id="model-status">Status: Heads only</div>
+    <h1>Financial Model</h1>
+    <p>Cost Heads for Capex & Opex</p>
+    <p id="model-description"></p>
+  </div>
+
+  <div class="toc-box">
+    <h3>Quick Navigation</h3>
+    <ul id="table-of-contents">
+      <li><a href="#inputs-to-freeze">Inputs to Freeze Before Numbers</a></li>
+      <li><a href="#capex">1. Capex Heads (One-Time Investments)</a></li>
+      <li><a href="#opex-variable">2. Opex Part A: Variable Costs</a></li>
+      <li><a href="#opex-fixed">3. Opex Part B: Fixed Costs</a></li>
+      <li><a href="#discussion-points">Discussion Points & Next Steps</a></li>
+    </ul>
+  </div>
+
+  <div class="section-container" id="content">
+    <!-- Content will be populated by JavaScript -->
+  </div>
+
+  <div class="footer-note">
+    <p><strong>How to use this page:</strong></p>
+    <ul>
+      <li>Share this link with your partners to review the financial structure together</li>
+      <li>Click on sections to expand/collapse details</li>
+      <li>Sections marked with "Input needed" show where financial data should be added</li>
+      <li>Use the discussion points to guide conversations with your team</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  // Parse markdown and display financial model
+  async function loadFinancialModel() {
+    try {
+      // Fetch the markdown file
+      const response = await fetch('{{ site.baseurl }}/financial%20model.md');
+      const markdown = await response.text();
+      
+      // Parse and render the content
+      renderContent(markdown);
+    } catch (error) {
+      console.error('Error loading financial model:', error);
+      document.getElementById('content').innerHTML = 
+        '<p style="color: red;">Error loading financial model. Please check the file path.</p>';
+    }
+  }
+
+  function renderContent(markdown) {
+    const contentDiv = document.getElementById('content');
+    contentDiv.innerHTML = '';
+    
+    const lines = markdown.split('\n');
+    let currentSection = null;
+    let currentHtml = '';
+    let inTable = false;
+    let tableLines = [];
+    
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      
+      // Handle headings
+      if (line.startsWith('# ') && !line.startsWith('# #')) {
+        if (currentHtml) {
+          contentDiv.appendChild(createSectionElement(currentSection, currentHtml));
+          currentHtml = '';
+        }
+        currentSection = line.substring(2);
+        continue;
+      }
+      
+      if (line.startsWith('## ')) {
+        currentHtml += `<h2>${line.substring(3)}</h2>`;
+        continue;
+      }
+      
+      if (line.startsWith('### ')) {
+        currentHtml += `<h3>${line.substring(4)}</h3>`;
+        continue;
+      }
+      
+      // Handle tables
+      if (line.includes('|')) {
+        if (!inTable) {
+          inTable = true;
+          tableLines = [];
+        }
+        tableLines.push(line);
+        continue;
+      } else if (inTable && line.trim() !== '') {
+        currentHtml += renderTable(tableLines);
+        inTable = false;
+        tableLines = [];
+      }
+      
+      // Handle blockquotes
+      if (line.startsWith('> ')) {
+        currentHtml += `<blockquote>${line.substring(2)}</blockquote>`;
+        continue;
+      }
+      
+      // Handle paragraphs
+      if (line.trim() !== '') {
+        currentHtml += `<p>${escapeHtml(line)}</p>`;
+      }
+    }
+    
+    if (currentHtml) {
+      contentDiv.appendChild(createSectionElement(currentSection, currentHtml));
+    }
+    
+    // Add event listeners for collapsible sections
+    document.querySelectorAll('.collapse-button').forEach(button => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        const content = button.nextElementSibling;
+        button.classList.toggle('expanded');
+        content.classList.toggle('expanded');
+      });
+    });
+  }
+
+  function createSectionElement(title, content) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'section-wrapper';
+    
+    // Create collapsible header
+    const button = document.createElement('button');
+    button.className = 'collapse-button expanded';
+    button.textContent = title || 'Content';
+    
+    const contentDiv = document.createElement('div');
+    contentDiv.className = 'collapsible-content expanded';
+    contentDiv.innerHTML = content;
+    
+    wrapper.appendChild(button);
+    wrapper.appendChild(contentDiv);
+    
+    return wrapper;
+  }
+
+  function renderTable(tableLines) {
+    if (tableLines.length < 2) return '';
+    
+    const headerLine = tableLines[0].split('|').map(cell => cell.trim()).filter(cell => cell);
+    const dataLines = tableLines.slice(2).filter(line => line.trim() !== '');
+    
+    let html = '<div class="table-wrapper"><table><thead><tr>';
+    headerLine.forEach(cell => {
+      html += `<th>${escapeHtml(cell)}</th>`;
+    });
+    html += '</tr></thead><tbody>';
+    
+    dataLines.forEach(line => {
+      const cells = line.split('|').map(cell => cell.trim()).filter(cell => cell);
+      if (cells.length > 0) {
+        html += '<tr>';
+        cells.forEach(cell => {
+          // Highlight cells that mention "input needed"
+          const isInput = cell.toLowerCase().includes('input needed');
+          if (isInput) {
+            html += `<td style="background: #fff3cd;"><strong>${escapeHtml(cell)}</strong></td>`;
+          } else {
+            html += `<td>${escapeHtml(cell)}</td>`;
+          }
+        });
+        html += '</tr>';
+      }
+    });
+    
+    html += '</tbody></table></div>';
+    return html;
+  }
+
+  function escapeHtml(text) {
+    const map = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#039;'
+    };
+    return text.replace(/[&<>"']/g, m => map[m]);
+  }
+
+  // Load content when page is ready
+  document.addEventListener('DOMContentLoaded', loadFinancialModel);
+</script>
