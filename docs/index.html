@@ -1,0 +1,85 @@
+---
+title: Planning board
+---
+
+{% assign in_progress = site.plans | where: "status", "In progress" %}
+{% assign completed = site.plans | where: "status", "Done" %}
+<header class="site-header">
+  <a class="brand" href="{{ '/' | relative_url }}" aria-label="AgriScan AI Planning Hub home">
+    <span class="brand-mark" aria-hidden="true">A</span>
+    <span>AgriScan <strong>AI</strong></span>
+  </a>
+  <p>Shared planning · Read-only for everyone</p>
+</header>
+
+<main id="main-content">
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="eyebrow">Know what is growing</p>
+    <h1 id="hero-title">One clear plan.<br><span>Built in the open.</span></h1>
+    <p class="hero-copy">
+      Track priorities, owners, and progress in one sunlight-readable view.
+      Every item starts as a simple Markdown file.
+    </p>
+    <div class="metrics" aria-label="Planning summary">
+      <div><strong>{{ site.plans.size }}</strong><span>Total items</span></div>
+      <div><strong>{{ in_progress.size }}</strong><span>In progress</span></div>
+      <div><strong>{{ completed.size }}</strong><span>Completed</span></div>
+    </div>
+    <a class="button button-primary" href="#planning-board">View the plan</a>
+  </section>
+
+  <section class="board-section" id="planning-board" aria-labelledby="board-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Shared workspace</p>
+        <h2 id="board-title">Planning board</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Filter planning items">
+        <button class="filter-button is-active" type="button" data-status="all" aria-pressed="true">All</button>
+        <button class="filter-button" type="button" data-status="in-progress" aria-pressed="false">Active</button>
+        <button class="filter-button" type="button" data-status="done" aria-pressed="false">Done</button>
+      </div>
+    </div>
+
+    <div class="board">
+      {% assign plans = site.plans | sort: "updated" | reverse %}
+      {% for plan in plans %}
+        {% assign status_slug = plan.status | downcase | replace: " ", "-" %}
+        <article class="plan-card" data-status="{{ status_slug }}">
+          <div class="card-topline">
+            <span class="status status-{{ status_slug }}">{{ plan.status }}</span>
+            <span class="priority priority-{{ plan.priority | downcase }}">{{ plan.priority }} priority</span>
+          </div>
+          <h3>{{ plan.title }}</h3>
+          <div class="plan-body">{{ plan.content }}</div>
+          <dl class="plan-meta">
+            <div><dt>Owner</dt><dd>{{ plan.owner }}</dd></div>
+            <div><dt>Updated</dt><dd><time datetime="{{ plan.updated | date: '%Y-%m-%d' }}">{{ plan.updated | date: "%d %b %Y" }}</time></dd></div>
+          </dl>
+        </article>
+      {% else %}
+        <p class="empty-state">No planning items yet. Add a Markdown file to <code>docs/_plans</code>.</p>
+      {% endfor %}
+    </div>
+    <p class="empty-filter" hidden>No items match this filter.</p>
+  </section>
+
+  <section class="workflow" aria-labelledby="workflow-title">
+    <div>
+      <p class="eyebrow">Simple by design</p>
+      <h2 id="workflow-title">Markdown in. Shared clarity out.</h2>
+    </div>
+    <ol>
+      <li><span>01</span><strong>Write</strong> Add one Markdown file for each item.</li>
+      <li><span>02</span><strong>Review</strong> Collaborators use Git pull requests.</li>
+      <li><span>03</span><strong>Share</strong> The board updates when approved changes merge.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p><strong>AgriScan AI</strong> · Planning that is clear, portable, and versioned.</p>
+  <p class="tagline">Know Before You Grow.</p>
+</footer>
+
+<script src="{{ '/assets/js/board.js' | relative_url }}"></script>

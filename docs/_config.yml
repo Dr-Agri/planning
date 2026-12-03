@@ -1,0 +1,13 @@
+title: AgriScan AI Planning Hub
+description: A shared view of the work helping growers know before they grow.
+permalink: pretty
+
+collections:
+  plans:
+    output: false
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
