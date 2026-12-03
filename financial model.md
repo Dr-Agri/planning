@@ -1,4 +1,6 @@
 # Financial Model: Cost Heads (Capex & Opex)
+
+> Editing note: the public page renders from `docs/financial-model-source.md`. Update that file for partner-facing changes.
  
 **Status:** Heads only. No numbers yet. This document defines *what* we will cost and *what drives each cost*, so the financial model and the go/no-go document can be updated consistently afterwards.
  

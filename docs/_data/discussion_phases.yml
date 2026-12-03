@@ -1,0 +1,23 @@
+- phase: Phase 1
+  farmers: 0-100
+  focus: Pilot operations and service quality
+  exit_criteria: 80%+ farmer satisfaction and repeat usage baseline
+  notes: Validate call flow, expert turnaround time, and key cost assumptions.
+
+- phase: Phase 2
+  farmers: 101-500
+  focus: Operational stability and unit economics
+  exit_criteria: Stable response SLAs and predictable cost per case
+  notes: Tighten staffing model and confirm top 3 variable cost drivers.
+
+- phase: Phase 3
+  farmers: 501-2000
+  focus: Scale-up readiness and automation leverage
+  exit_criteria: Sustained service quality with improved gross margin trend
+  notes: Expand region/language coverage and lock vendor terms.
+
+- phase: Phase 4
+  farmers: 2001+
+  focus: Multi-region growth and optimization
+  exit_criteria: Target operating model achieved for next fundraising stage
+  notes: Optimize blended handling mix and governance cadence.
