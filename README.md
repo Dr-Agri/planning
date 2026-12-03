@@ -19,8 +19,7 @@ write endpoint.
 
 ## Update the plan
 
-Each item is one Markdown file in
-`/home/runner/work/planning/planning/docs/_plans`. Use a stable, kebab-case
+Each item is one Markdown file in `docs/_plans`. Use a stable, kebab-case
 filename and this front matter:
 
 ```yaml
