@@ -1,10 +1,12 @@
 ---
-title: Establish the shared planning workspace
+title: Product foundation
 status: Done
 priority: High
-owner: Product
-updated: 2026-12-01
+owner: Founding team
+updated: 2026-12-03
 ---
 
-Create a public read-only board whose source records live in version-controlled
-Markdown files. Repository permissions remain the only update mechanism.
+Product context is captured as one linked source file and this step is marked complete.
+
+- Source file: [Product source](/planning/product-source/)
+- Sections to complete later: idea, offering, problem space, solution.

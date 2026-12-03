@@ -1,13 +1,14 @@
 ---
-title: Prepare the partner briefing
+title: Planning & execution
 status: Planned
 priority: Medium
-owner: Partnerships
-updated: 2026-12-02
+owner: Operations
+updated: 2026-12-03
 ---
 
-Turn the current product story into a concise, gold-accented partner brief.
+This card is to be started after GO / NO-GO is finalized.
 
-- Confirm the problem and value proposition.
-- Include one clear pilot request.
-- Review the final copy with the product team.
+- Depends on: Product foundation + GO / NO-GO decision.
+- Build detailed rollout plan.
+- Lock owners, timelines, and milestones.
+- Track execution readiness by phase.

@@ -1,14 +1,13 @@
 ---
-title: Confirm the first field pilot
+title: GO / NO-GO decision
 status: In progress
 priority: High
-owner: Field operations
+owner: Founding team
 updated: 2026-12-03
 ---
 
-Choose the crop, location, and participating growers for the first AgriScan AI
-field session.
+Financial model discussion is currently in progress to drive a GO / NO-GO call.
 
-- Define the success measures.
-- Prepare a sunlight-readability checklist.
-- Record feedback in a follow-up planning item.
+- Source file: `docs/financial-model-source.md`
+- Discussion page: [Financial model page](/planning/financial-model/)
+- Validate assumptions with partners and finalize the decision gate.
