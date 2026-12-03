@@ -172,7 +172,6 @@ permalink: /financial-model/
     margin: 1rem 0 1.5rem;
     display: block;
     overflow-x: auto;
-    white-space: nowrap;
     background: var(--midnight);
     border-radius: 8px;
   }
@@ -194,6 +193,22 @@ permalink: /financial-model/
 
   .model-content tr:hover td {
     background: rgba(245, 176, 65, 0.08);
+  }
+
+  .model-content table.freeze-inputs-table {
+    table-layout: fixed;
+    white-space: normal;
+    overflow-x: visible;
+  }
+
+  .model-content table.freeze-inputs-table th,
+  .model-content table.freeze-inputs-table td {
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .model-content table tr.decided-row td {
+    background: rgba(52, 199, 89, 0.16);
   }
 
   .model-content ul,
@@ -276,3 +291,28 @@ permalink: /financial-model/
     Tip: Keep all partner-facing changes in markdown/data files so updates stay simple and versioned.
   </div>
 </div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const root = document.querySelector(".model-content");
+    if (!root) return;
+
+    const headings = [...root.querySelectorAll("h2")];
+    const freezeHeading = headings.find((h) =>
+      h.textContent.trim().startsWith("0. Inputs to Freeze Before Putting Numbers")
+    );
+
+    if (freezeHeading) {
+      let el = freezeHeading.nextElementSibling;
+      while (el && el.tagName !== "TABLE") el = el.nextElementSibling;
+      if (el) el.classList.add("freeze-inputs-table");
+    }
+
+    root.querySelectorAll("table tbody tr").forEach((row) => {
+      const rowText = row.textContent.toLowerCase();
+      if (rowText.includes("decided")) {
+        row.classList.add("decided-row");
+      }
+    });
+  });
+</script>

@@ -22,7 +22,7 @@ These choices change which heads apply and how large they are. Decide them first
 | 3 | Crops covered at launch | 2 to 3 crops ___ | Knowledge base size, labelling effort, expert panel |
 | 4 | Channels | Voice, WhatsApp, app | Telephony vs. messaging cost mix, app build capex |
 | 5 | Hours of operation | Fixed hours / 24x7 | Agent and expert headcount |
-| 6 | Pathologist engagement | Employed / retainer / per-case | Fixed vs. variable split |
+| 6 | Pathologist engagement | Employed / retainer / Contracted | Fixed vs. variable split |
 | 7 | AI approach | **Decided: outsource ML and CV to an external party** (build / fine-tune / partner remain vendor-side choices) | Shifts ML cost from payroll to vendor fees; adds vendor management (F4A) |
 | 8 | Infrastructure | Cloud / on-prem GPUs | Cloud makes compute an opex item (recommended) |
 | 9 | Build vs. buy for software | Off-the-shelf CRM and telephony vs. custom | Build capex vs. subscription opex |
