@@ -6,7 +6,8 @@ or update records.
 
 ## Publish with GitHub Pages
 
-1. Make `main` the public source branch.
+1. Set the repository visibility to **Public** so readers do not need a GitHub
+   account.
 2. In **Settings → Pages**, select **Deploy from a branch**.
 3. Select `main` and the `/docs` folder.
 4. Protect `main` and require pull requests if planning changes should be
