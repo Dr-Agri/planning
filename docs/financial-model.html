@@ -5,6 +5,16 @@ permalink: /financial-model/
 ---
 
 <style>
+  :root {
+    --midnight: #0F172A;
+    --gold: #F5B041;
+    --green: #34C759;
+    --cyan: #00E5FF;
+    --slate: #1E293B;
+    --white: #FFFFFF;
+    --muted: #94A3B8;
+  }
+
   .financial-model-container {
     max-width: 1000px;
     margin: 0 auto;
@@ -12,8 +22,8 @@ permalink: /financial-model/
   }
 
   .model-header {
-    background: linear-gradient(135deg, #2d5016 0%, #1a3a0a 100%);
-    color: white;
+    background: linear-gradient(135deg, var(--midnight) 0%, var(--slate) 100%);
+    color: var(--white);
     padding: 2rem;
     border-radius: 8px;
     margin-bottom: 2rem;
@@ -22,26 +32,30 @@ permalink: /financial-model/
   .model-header h1 {
     margin: 0 0 0.5rem 0;
     font-size: 2rem;
+    color: var(--gold);
   }
 
   .model-header .status-badge {
     display: inline-block;
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(245, 176, 65, 0.15);
+    color: var(--gold);
     padding: 0.5rem 1rem;
     border-radius: 20px;
     font-size: 0.9rem;
     margin-bottom: 1rem;
+    font-weight: 600;
   }
 
   .model-header p {
     margin: 0;
-    opacity: 0.95;
+    color: var(--muted);
+    opacity: 1;
     line-height: 1.6;
   }
 
   .toc-box {
-    background: #f5f5f5;
-    border-left: 4px solid #2d5016;
+    background: var(--slate);
+    border-left: 4px solid var(--gold);
     padding: 1.5rem;
     margin: 2rem 0;
     border-radius: 4px;
@@ -49,7 +63,8 @@ permalink: /financial-model/
 
   .toc-box h3 {
     margin-top: 0;
-    color: #2d5016;
+    color: var(--gold);
+    font-weight: 800;
   }
 
   .toc-box ul {
@@ -63,12 +78,13 @@ permalink: /financial-model/
   }
 
   .toc-box a {
-    color: #2d5016;
+    color: var(--white);
     text-decoration: none;
     font-weight: 500;
   }
 
   .toc-box a:hover {
+    color: var(--gold);
     text-decoration: underline;
   }
 
@@ -77,17 +93,19 @@ permalink: /financial-model/
   }
 
   .section-container h2 {
-    color: #2d5016;
+    color: var(--gold);
     font-size: 1.8rem;
-    border-bottom: 3px solid #2d5016;
+    border-bottom: 3px solid var(--gold);
     padding-bottom: 0.5rem;
     margin-top: 2rem;
+    font-weight: 800;
   }
 
   .section-container h3 {
-    color: #3d6b1f;
+    color: var(--white);
     font-size: 1.3rem;
     margin-top: 1.5rem;
+    font-weight: 600;
   }
 
   .table-wrapper {
@@ -98,75 +116,81 @@ permalink: /financial-model/
   table {
     width: 100%;
     border-collapse: collapse;
-    background: white;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    background: var(--slate);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   }
 
   table th {
-    background: #2d5016;
-    color: white;
+    background: var(--midnight);
+    color: var(--white);
     padding: 1rem;
     text-align: left;
-    font-weight: 600;
+    font-weight: 800;
+    border-bottom: 2px solid var(--gold);
   }
 
   table td {
     padding: 1rem;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    color: var(--white);
   }
 
   table tr:hover {
-    background: #f9f9f9;
+    background: rgba(245, 176, 65, 0.05);
   }
 
   .input-needed {
-    background: #fff3cd;
-    border-left: 3px solid #ffc107;
+    background: rgba(245, 176, 65, 0.15);
+    border-left: 3px solid var(--gold);
     padding: 0.75rem 1rem;
     margin: 1rem 0;
     border-radius: 4px;
+    color: var(--gold);
   }
 
   .input-needed strong {
-    color: #856404;
+    color: var(--gold);
+    font-weight: 600;
   }
 
   blockquote {
-    border-left: 4px solid #2d5016;
+    border-left: 4px solid var(--cyan);
     padding-left: 1rem;
     margin-left: 0;
-    color: #555;
+    color: var(--muted);
     font-style: italic;
   }
 
   .discussion-note {
-    background: #e8f5e9;
-    border-left: 4px solid #4caf50;
+    background: rgba(52, 199, 89, 0.1);
+    border-left: 4px solid var(--green);
     padding: 1rem;
     margin: 1.5rem 0;
     border-radius: 4px;
+    color: var(--white);
   }
 
   .discussion-note::before {
     content: "💬 Discussion point: ";
     font-weight: bold;
-    color: #2e7d32;
+    color: var(--green);
   }
 
   .collapse-button {
     background: none;
     border: none;
-    color: #2d5016;
+    color: var(--gold);
     font-size: 1rem;
     cursor: pointer;
     padding: 0.5rem;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-weight: 500;
+    font-weight: 600;
   }
 
   .collapse-button:hover {
+    color: var(--white);
     text-decoration: underline;
   }
 
@@ -192,41 +216,59 @@ permalink: /financial-model/
 
   .breadcrumb {
     font-size: 0.9rem;
-    color: #666;
+    color: var(--muted);
     margin-bottom: 2rem;
   }
 
   .breadcrumb a {
-    color: #2d5016;
+    color: var(--gold);
     text-decoration: none;
+    font-weight: 500;
   }
 
   .breadcrumb a:hover {
+    color: var(--white);
     text-decoration: underline;
   }
 
   .export-button {
-    background: #2d5016;
-    color: white;
+    background: var(--green);
+    color: var(--midnight);
     padding: 0.75rem 1.5rem;
     border: none;
     border-radius: 4px;
     cursor: pointer;
     font-size: 1rem;
+    font-weight: 600;
     margin: 1rem 0;
   }
 
   .export-button:hover {
-    background: #1a3a0a;
+    background: rgba(52, 199, 89, 0.9);
+    box-shadow: 0 0 0 4px rgba(52, 199, 89, 0.2);
   }
 
   .footer-note {
-    background: #f5f5f5;
+    background: var(--slate);
+    border: 1px solid rgba(245, 176, 65, 0.2);
+    border-left: 4px solid var(--gold);
     padding: 1.5rem;
     border-radius: 4px;
     margin-top: 3rem;
     font-size: 0.95rem;
-    color: #666;
+    color: var(--white);
+  }
+
+  .footer-note p {
+    color: var(--white);
+  }
+
+  .footer-note ul {
+    color: var(--muted);
+  }
+
+  .footer-note li {
+    margin: 0.5rem 0;
   }
 
   @media (max-width: 768px) {
@@ -236,6 +278,7 @@ permalink: /financial-model/
 
     .model-header h1 {
       font-size: 1.5rem;
+      color: var(--gold);
     }
 
     table {
